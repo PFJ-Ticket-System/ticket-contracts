@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option csharp_namespace = "TicketContracts.EventService";
+
+package eventservice;
+
+service EventService {
+  rpc CreateEvent (CreateEventRequest) returns (CreateEventResponse);
+}
+
+message CreateEventRequest {
+  string idempotency_key = 1;
+  string name            = 2;
+  string description     = 3;
+  string venue_id        = 4;
+  string created_by      = 5;
+}
+
+message CreateEventResponse {
+  string event_id = 1;
+  string status   = 2; // "created" | "duplicate"
+}
